@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <script src="https://cdn.jsdelivr.net/gh/marcus-crane/jsonp@1.1.1/jsonp.min.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoundWave - Discover Music</title>
+    <meta name="description" content="Discover and explore music using the Deezer API">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="logo">SoundWave</h1>
+                <nav class="nav">
+                    <button id="favoritesBtn" class="nav-btn" aria-label="View favorites">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                            </path>
+                        </svg>
+                        <span class="favorites-count">0</span>
+                    </button>
+                    <button id="themeToggle" class="nav-btn" aria-label="Toggle theme">
+                        <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h2 class="hero-title">Discover Your Next Favorite Song</h2>
+                <p class="hero-subtitle">Search millions of tracks, artists, and albums</p>
+
+                <!-- Search Section -->
+                <div class="search-section">
+                    <div class="search-tabs">
+                        <button class="search-tab active" data-type="track">Tracks</button>
+                        <button class="search-tab" data-type="artist">Artists</button>
+                        <button class="search-tab" data-type="album">Albums</button>
+                    </div>
+                    <div class="search-input-wrapper">
+                        <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <input type="search" id="searchInput" class="search-input" placeholder="Search for tracks..."
+                            aria-label="Search for music">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Searching...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="error-message hidden"></div>
+
+            <!-- Results Section -->
+            <section id="resultsSection" class="results-section hidden">
+                <div class="results-header">
+                    <h3 id="resultsTitle">Search Results</h3>
+                    <span id="resultsCount" class="results-count"></span>
+                </div>
+                <div id="resultsGrid" class="results-grid"></div>
+            </section>
+
+            <!-- Favorites Section -->
+            <section id="favoritesSection" class="favorites-section hidden">
+                <div class="results-header">
+                    <h3>Your Favorites</h3>
+                    <button id="closeFavorites" class="close-btn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+                <div id="favoritesGrid" class="results-grid"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Audio Player -->
+    <div id="audioPlayer" class="audio-player hidden">
+        <div class="audio-player-content">
+            <div class="audio-info">
+                <img id="playerCover" class="player-cover" src="/placeholder.svg" alt="">
+                <div class="player-details">
+                    <h4 id="playerTitle" class="player-title"></h4>
+                    <p id="playerArtist" class="player-artist"></p>
+                </div>
+            </div>
+            <div class="audio-controls">
+                <button id="playPauseBtn" class="control-btn play-pause" aria-label="Play/Pause">
+                    <svg class="play-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    <svg class="pause-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="6" y="4" width="4" height="16"></rect>
+                        <rect x="14" y="4" width="4" height="16"></rect>
+                    </svg>
+                </button>
+                <div class="progress-container">
+                    <span id="currentTime" class="time">0:00</span>
+                    <div class="progress-bar">
+                        <div id="progressFill" class="progress-fill"></div>
+                    </div>
+                    <span id="duration" class="time">0:30</span>
+                </div>
+            </div>
+            <button id="closePlayer" class="control-btn" aria-label="Close player">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <audio id="audioElement"></audio>
+    </div>
+    
+
+    <script src="script.js"></script>
+</body>
+
+</html>
